@@ -33,6 +33,7 @@ class LegalPagesTest extends TestCase
             ->assertSee('href="mailto:privacy@moodler.test"', false)
             ->assertSee('href="https://www.youtube.com/t/terms"', false)
             ->assertSee('href="https://policies.google.com/privacy"', false)
+            ->assertSee('href="https://security.google.com/settings/security/permissions"', false)
             ->assertDontSee(':email');
     }
 

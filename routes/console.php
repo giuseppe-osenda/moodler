@@ -9,3 +9,4 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('model:prune')->daily();
+Schedule::command('app:backup-database')->dailyAt('03:00')->withoutOverlapping();

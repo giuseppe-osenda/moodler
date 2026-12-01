@@ -246,10 +246,14 @@
                     </button>
                 </div>
 
-                {{-- YouTube player: nothing is looked up until the listener presses play. --}}
+                {{--
+                    YouTube player: nothing is looked up until the listener presses play.
+                    YouTube forbids covering the player, so the start button and the first lookup sit over it
+                    only while it is hidden; later lookups show their status below it.
+                --}}
                 @if ($this->youtubeEnabled())
                     <div class="relative aspect-video overflow-hidden rounded-2xl bg-linear-135 from-mint-300 via-azure-300 to-lilac-300">
-                        <div wire:ignore class="absolute inset-0"><div x-ref="youtubeEmbed"></div></div>
+                        <div wire:ignore class="absolute inset-0" x-bind:class="{ 'invisible': ! youtubeStarted }"><div x-ref="youtubeEmbed"></div></div>
 
                         <button
                             type="button"
@@ -263,11 +267,16 @@
                             <span class="text-sm font-medium">{{ __('moodler.player.start') }}</span>
                         </button>
 
-                        <div x-show="resolving" x-cloak class="absolute inset-0 flex items-center justify-center gap-3 bg-white/80 text-sm text-ink/70">
+                        <div x-show="resolving && ! youtubeStarted" x-cloak class="absolute inset-0 flex items-center justify-center gap-3 bg-white/80 text-sm text-ink/70">
                             <span class="size-5 animate-spin rounded-full border-2 border-ink/10 border-t-lilac-500"></span>
                             {{ __('moodler.player.resolving') }}
                         </div>
                     </div>
+
+                    <p x-show="resolving && youtubeStarted" x-cloak class="mt-3 flex items-center gap-2 text-sm text-ink/70">
+                        <span class="size-4 animate-spin rounded-full border-2 border-ink/10 border-t-lilac-500"></span>
+                        {{ __('moodler.player.resolving') }}
+                    </p>
                 @else
                     <p class="rounded-2xl border border-ink/10 bg-white/80 px-4 py-3 text-sm text-ink/65">{{ __('moodler.player.no_playback') }}</p>
                 @endif
